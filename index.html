@@ -340,7 +340,11 @@ body.card .unit.mini .half,body.card .unit.mini .flap{border-radius:0}
   }
   pReset();
   const NA = typeof Android !== 'undefined' ? Android : null;
-  if (!NA) { const b = $('bApps'); if (b) b.remove(); }
+  if (!NA) { const b = $('bApps'); if (b) {
+    b.setAttribute('aria-label', 'Get the Android app'); b.title = 'Get the Android app';
+    b.innerHTML = '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.6 9.500a5.600 5.600 0 0 0-11.200 0zM8.500 7.700a.700.700 0 1 1 0-1.400.700.700 0 0 1 0 1.400zm7 0a.700.700 0 1 1 0-1.400.700.700 0 0 1 0 1.400zM6.400 10.300h11.200v7.300a1.200 1.200 0 0 1-1.200 1.200h-.900v2.400a1.100 1.100 0 0 1-2.200 0v-2.400h-3.200v2.400a1.100 1.100 0 0 1-2.200 0v-2.400h-.900a1.200 1.200 0 0 1-1.200-1.200zM4.100 10.300a1.100 1.100 0 0 1 2.200 0v5.200a1.100 1.100 0 0 1-2.200 0zm13.600 0a1.100 1.100 0 0 1 2.200 0v5.200a1.100 1.100 0 0 1-2.200 0z"/></svg>';
+    b.addEventListener('click', e => { e.stopPropagation(); window.open('get-app.html', '_blank'); });
+  } }
   let lastBlock = null;
   function syncBlock() {
     if (!NA) return;
